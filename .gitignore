@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+
+# Xcode build output
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Xcode user-specific files (do NOT commit)
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Swift Package Manager (commit Package.resolved under
+# .xcworkspace/xcshareddata/swiftpm/Package.resolved; ignore local caches)
+.build/
+.swiftpm/
+
+# CocoaPods (not used here, but ignored just in case)
+Pods/
+Podfile.lock
+
+# Carthage (not used here, but ignored just in case)
+Carthage/Build/
+Carthage/Checkouts
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code coverage / profile data
+*.xcresult
+*.profdata
+*.profraw
+
+# Editors
+*.swp
+.idea/
+.vscode/
