@@ -3,10 +3,8 @@
 iOS sample application, that digitalises the LEGO factory equipment/worker interaction to signal its state change with following signals:
 🔴 stopped
 🟡 winding up·down
-🟢 producing
+🟢 producing.
 Workers signal state from a phone next to the machine; supervisors get a live fleet view, full history, and per-order correlation — all kept in sync in real time via Firebase Firestore.
-
-> Take-home / proof of concept.
 
 ## Features
 
@@ -97,10 +95,9 @@ Resources/
 ## Setup
 
 1. **Clone** and open `FactoryMonitor.xcodeproj` in Xcode 15+.
-2. **Firebase**: create a Firebase project, enable **Cloud Firestore**, drop your own `GoogleService-Info.plist` into `Resources/`. Bundle id is `oleksiikostiuchenko.FactoryMonitor` — change it in *Signing & Capabilities* if you create a new App ID.
-3. **Run** on an iPhone simulator. SwiftPM resolves Firebase on first build. Deployment targets: iOS 17 / macOS 14 / visionOS 1. Signing team is intentionally blank so Xcode auto-picks yours.
-4. **Seed** sample data: in the running app, tap the wrench (🛠️) next to the role picker → **Seed sample data**. Idempotent — safe to tap repeatedly. Manual seeding via the Firebase console is also possible (see [Schema reference](#schema-reference--manual-seeding)).
-5. **Indexes**: the first time the **Worker → detail** or **Supervisor → Orders → \<order\>** screen is opened, Firestore prints a *Create index* link in the Xcode console — click it once. Two composite indexes are required: `orders(equipmentId, scheduledAt)` and the collection group `history(orderId)`.
+2. **Run** on an iPhone simulator. SwiftPM resolves Firebase on first build. Deployment targets: iOS 17 / macOS 14 / visionOS 1. Signing team is intentionally blank so Xcode auto-picks yours.
+3. **Seed** sample data: in the running app, tap the wrench (🛠️) next to the role picker → **Seed sample data**. Idempotent — safe to tap repeatedly. Manual seeding via the Firebase console is also possible (see [Schema reference](#schema-reference--manual-seeding)).
+4. **Clean test run (best practice):** tap 🛠️ → **Wipe sample orders** first, then **Seed sample data**. This ensures you start from a known, clean state — especially important after a previous walkthrough that modified order statuses or history.
 
 ## Demo — full walkthrough (recommended: 2 simulators)
 
@@ -118,7 +115,8 @@ Below, **A** = Worker (left simulator), **B** = Supervisor (right simulator). Ev
 
 ### 0. First-time setup (do once, on either simulator)
 
-1. Tap **🛠️ → Seed sample data**. Four equipment + four orders appear.
+1. Tap **🛠️ → Wipe sample orders** to clear any existing data.
+2. Tap **🛠️ → Seed sample data**. Four equipment + four orders appear.
 
 ### 1. Live state propagation
 
