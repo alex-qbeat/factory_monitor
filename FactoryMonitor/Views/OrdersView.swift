@@ -9,7 +9,11 @@ import SwiftUI
 
 struct OrdersView: View {
 
-    @StateObject private var vm = OrdersViewModel()
+    @StateObject private var vm: OrdersViewModel
+    
+    init(_ viewModel: @escaping @MainActor () -> OrdersViewModel = { OrdersViewModel() }) {
+        _vm = StateObject(wrappedValue: viewModel())
+    }
 
     var body: some View {
 
@@ -69,8 +73,18 @@ struct OrderTimelineView: View {
     let order: Order
     let equipmentName: String
 
-    @StateObject private var vm = OrdersViewModel()
+    @StateObject private var vm: OrdersViewModel
     @State private var hasLoaded = false
+
+    init(
+        order: Order,
+        equipmentName: String,
+        vm: @escaping @MainActor () -> OrdersViewModel = { OrdersViewModel() }
+    ) {
+        self.order = order
+        self.equipmentName = equipmentName
+        _vm = StateObject(wrappedValue: vm())
+    }
 
     var body: some View {
 

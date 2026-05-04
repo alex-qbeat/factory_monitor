@@ -11,8 +11,18 @@ struct EquipmentDetailView: View {
 
     let equipment: Equipment
 
-    @StateObject private var orderVM     = OrderQueueViewModel()
-    @StateObject private var equipmentVM = EquipmentViewModel()
+    @StateObject private var orderVM: OrderQueueViewModel
+    @StateObject private var equipmentVM: EquipmentViewModel
+
+    init(
+        equipment: Equipment,
+        orderVM: @escaping @MainActor () -> OrderQueueViewModel = { OrderQueueViewModel() },
+        equipmentVM: @escaping @MainActor () -> EquipmentViewModel = { EquipmentViewModel() }
+    ) {
+        self.equipment = equipment
+        _orderVM = StateObject(wrappedValue: orderVM())
+        _equipmentVM = StateObject(wrappedValue: equipmentVM())
+    }
 
     var body: some View {
 

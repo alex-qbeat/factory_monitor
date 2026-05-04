@@ -9,8 +9,12 @@ import SwiftUI
 
 struct HistoryView: View {
 
-    @StateObject private var vm = HistoryViewModel()
+    @StateObject private var vm: HistoryViewModel
     @State private var hasLoaded = false
+    
+    init(_ viewModel: @escaping @MainActor () -> HistoryViewModel = { HistoryViewModel() }) {
+        _vm = StateObject(wrappedValue: viewModel())
+    }
 
     var body: some View {
 
@@ -76,5 +80,7 @@ struct HistoryView: View {
 }
 
 #Preview {
-    HistoryView()
+    HistoryView {
+        HistoryViewModel()
+    }
 }

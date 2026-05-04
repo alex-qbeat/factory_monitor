@@ -8,8 +8,14 @@
 import SwiftUI
 
 struct EquipmentListView: View {
-    @StateObject private var vm = EquipmentViewModel()
+    @StateObject private var vm: EquipmentViewModel
     let isEditable: Bool
+    
+    init(isEditable: Bool,
+        _ viewModel: @escaping @MainActor () -> EquipmentViewModel = { EquipmentViewModel() }) {
+        self.isEditable = isEditable
+        _vm = StateObject(wrappedValue: viewModel())
+    }
 
     var body: some View {
 
@@ -83,8 +89,4 @@ struct EquipmentListView: View {
         }
         .padding(.vertical, 4)
     }
-}
-
-#Preview {
-    EquipmentListView(isEditable: false)
 }

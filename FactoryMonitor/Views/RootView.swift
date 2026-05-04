@@ -51,7 +51,6 @@ struct RootView: View {
                 SupervisorView()
             }
         }
-        .environmentObject(appState)
     }
 }
 

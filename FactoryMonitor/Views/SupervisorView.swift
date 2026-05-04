@@ -19,7 +19,7 @@ struct SupervisorView: View {
 
             NavigationStack {
                 HistoryView()
-                    .navigationTitle("History")
+                .navigationTitle("History")
             }
             .tabItem { Label("History", systemImage: "clock") }
 
